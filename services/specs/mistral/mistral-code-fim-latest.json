@@ -3,9 +3,9 @@
     "api_base_url": "https://api.mistral.ai/v1",
     "description": "Mistral Code Fim Latest language model",
     "details": {
-      "context_length": 128000,
+      "context_length": 256000,
       "litellm_provider": "mistral",
-      "max_input_tokens": 128000,
+      "max_input_tokens": 256000,
       "max_output_tokens": 128000,
       "metadata_sources": {
         "context_length": "litellm"
