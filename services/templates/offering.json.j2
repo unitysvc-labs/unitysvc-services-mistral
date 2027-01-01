@@ -17,8 +17,8 @@
     (the populate script emits a one-line brief). #}
 {%- set _base = description | default(display_name ~ ' — a ' ~ service_type ~ ' model served by ' ~ provider_display_name, true) %}
 {%- set _dual = ' — callable in both OpenAI and Anthropic API styles through the UnitySVC gateway.' %}
-{%- set _brief = (_base ~ _dual) if ((_base | length) + (_dual | length) < 195) else _base %}
-{%- set _ctx = ' with a ' ~ details.context_length ~ '-token context window' if details.context_length else '' %}
+{%- set _brief = (_base ~ _dual) if ((_base ~ _dual) | length < 195) else _base %}
+{%- set _ctx = ' with a ' ~ details.context_length ~ '-token context window' if details.context_length | default(none) else '' %}
 {#- Billing sentence, shared by both branches. "billed per token" used to sit
     here, which read as though UnitySVC metered the tokens; it does not — this
     is BYOK, the customer's own key pays the provider and the gateway price is
@@ -49,9 +49,8 @@
     classifies by model id and can emit embedding and rerank as well as llm.
     `vision_language_model` maps to chat — vision is an attribute of a chat call
     (an image in the request), not a capability of its own. -#}
-{%- set _cap = {"llm": "chat", "embedding": "embed", "rerank": "rerank",
-                "vision_language_model": "chat"}.get(service_type, "chat") %}
-  "capabilities": {{ capabilities | default([_cap]) | tojson }},
+{%- set _cap = "embed" if service_type == "embedding" else ("rerank" if service_type == "rerank" else "chat") %}
+  "capabilities": {{ capabilities | default([_cap], true) | tojson }},
   "status": "{{ status | default('ready') }}",
   "currency": "USD",
 {#- Tags come from the platform's CLOSED vocabulary (unitysvc docs/tags.yml).
@@ -74,13 +73,11 @@
     than shipping a tool-calling example to a model that would 400 on it. The
     `is_chat` half keeps it off the embedding models, whose `capabilities`
     report `function_calling: false` anyway. -#}
-  "tags": {{ (["feature:func-call"] if (is_chat and supports_function_calling) else []) | tojson }},
+  "tags": {{ (["feature:func-call"] if (is_chat and supports_function_calling | default(false)) else []) | tojson }},
 {#- Merge the dual-dialect formats into the provider's details (R8), chat only;
     the llm_translator below exposes the OpenAI upstream in both dialects. #}
-{%- set _details = details.copy() %}
-{%- if is_chat %}
-{%- set _ = _details.update({"input_formats": ["openai", "anthropic"], "output_formats": ["openai_response", "anthropic_response"]}) %}
-{%- endif %}
+{%- set _dialects = {"input_formats": ["openai", "anthropic"], "output_formats": ["openai_response", "anthropic_response"]} if is_chat else {} %}
+{%- set _details = details | merge(_dialects) %}
   "details": {{ _details | tojson }},
 {%- if payout_price %}
   "payout_price": {{ payout_price | tojson }},

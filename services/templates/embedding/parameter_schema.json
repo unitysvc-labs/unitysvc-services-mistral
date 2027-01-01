@@ -1,0 +1,85 @@
+{
+  "properties": {
+    "api_base_url": {
+      "default": "https://api.mistral.ai/v1",
+      "type": "string"
+    },
+    "capabilities": {
+      "default": [],
+      "type": "array"
+    },
+    "description": {
+      "default": "",
+      "type": "string"
+    },
+    "details": {
+      "default": {
+        "context_length": null,
+        "parameter_count": null
+      },
+      "type": "object"
+    },
+    "display_name": {
+      "default": "Codestral Embed",
+      "type": "string"
+    },
+    "env_api_key_name": {
+      "default": "MISTRAL_API_KEY",
+      "pattern": "^[A-Z_][A-Z0-9_]*$",
+      "type": "string"
+    },
+    "list_price": {
+      "default": null,
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "offering_name": {
+      "default": "codestral-embed",
+      "type": "string"
+    },
+    "payout_price": {
+      "default": null,
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "pricing_note": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provider_display_name": {
+      "default": "Mistral AI",
+      "type": "string"
+    },
+    "provider_name": {
+      "default": "mistral",
+      "type": "string"
+    },
+    "service_name": {
+      "default": "mistral/codestral-embed",
+      "type": "string"
+    },
+    "service_type": {
+      "default": "embedding",
+      "enum": [
+        "embedding"
+      ],
+      "type": "string"
+    },
+    "status": {
+      "default": "ready",
+      "type": "string"
+    },
+    "supports_function_calling": {
+      "default": false,
+      "type": "boolean"
+    }
+  },
+  "type": "object"
+}
