@@ -8,7 +8,7 @@
       "max_input_tokens": 256000,
       "max_output_tokens": 128000,
       "metadata_sources": {
-        "context_length": "openrouter"
+        "context_length": "litellm"
       },
       "mode": "chat",
       "object": "model",
